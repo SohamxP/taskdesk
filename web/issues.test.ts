@@ -163,3 +163,22 @@ test('a drop into a label column tags the label as it is written ("Bug"), not as
   assert.deepEqual(dropFields(rows[3], 'label', 'design', 'bug', 'Bug'), { labels: ['Bug'] }, 'swaps design for Bug');
   assert.deepEqual(dropFields(rows[1], 'label', 'bug', 'design', 'design'), { labels: ['design'] }, 'Bug goes, whatever its case');
 });
+test('Ordering: date-only to-dos use the default due time', () => {
+  const base = { priority: 2, at: 0, updatedAt: 0 };
+  const items = [
+    { ...base, text: 'A', due: '2027-03-14' },
+    { ...base, text: 'B', due: '2027-03-14T06:00' },
+    { ...base, text: 'C', due: '2027-03-14T12:00' },
+    { ...base, text: 'D', due: '2027-03-14T09:00', priority: 1 },
+    { ...base, text: 'E' },
+  ];
+
+  assert.deepEqual(
+    [...items].sort(orderSorter('due')).map((i) => i.text),
+    ['B', 'D', 'A', 'C', 'E'],
+  );
+  assert.deepEqual(
+    [...items].sort(orderSorter('due', 'desc')).map((i) => i.text),
+    ['C', 'D', 'A', 'B', 'E'],
+  );
+});
