@@ -86,7 +86,13 @@ enum IssueRules {
     private static func field(_ f: OrderBy, _ a: Issue, _ b: Issue) -> Int {
         switch f {
         case .priority: return sign(a.priority, b.priority)
-        case .due: return sign(a.due ?? "", b.due ?? "")
+        case .due:
+            switch (a.due.flatMap(TodoRules.date), b.due.flatMap(TodoRules.date)) {
+            case let (x?, y?): return sign(x, y)
+            case (.some, nil): return 1
+            case (nil, .some): return -1
+            default: return 0
+            }
         case .updated: return sign(b.updatedAt, a.updatedAt)
         case .created: return sign(b.at, a.at)
         case .title:

@@ -2,7 +2,7 @@
   "about": "The To-dos page's Display rules (web/issues.ts orderSorter, groupIssues, doneLast, recentEnough), run by web/issues.test.ts, Android IssueRulesTest and iOS IssueRulesTests. Change them together.",
   "rows": [
     { "n": "a", "priority": 2, "order": 2, "at": 10, "updatedAt": 50, "due": "2026-12-20", "text": "banana", "status": "todo", "labels": ["bug", "ios"], "assignee": "me", "group": "g1" },
-    { "n": "b", "priority": 2, "order": 3, "at": 30, "updatedAt": 20, "due": "2026-12-12", "text": "Apple", "status": "progress", "labels": ["Bug"], "assignee": "agent", "group": "g1" },
+    { "n": "b", "priority": 2, "order": 3, "at": 30, "updatedAt": 20, "due": "2026-12-20T06:00", "text": "Apple", "status": "progress", "labels": ["Bug"], "assignee": "agent", "group": "g1" },
     { "n": "c", "priority": 0, "order": 1, "at": 20, "updatedAt": 40, "text": "cherry", "status": "backlog", "labels": [], "assignee": null },
     { "n": "d", "priority": 1, "order": 0, "at": 40, "updatedAt": 10, "text": "date", "status": "review", "labels": ["design"], "assignee": "me", "group": "g2" },
     { "n": "e", "priority": 2, "order": 4, "at": 5, "updatedAt": 60, "text": "elder", "status": "todo", "labels": [], "assignee": "bob", "group": "g2" }

@@ -76,7 +76,10 @@ object IssueRules {
     /** One key in its natural order (urgent first, soonest first, newest first, A to Z, doing first, your order). */
     private fun field(f: OrderBy, a: Issue, b: Issue): Int = when (f) {
         OrderBy.PRIORITY -> a.priority.compareTo(b.priority)
-        OrderBy.DUE -> (a.due ?: "").compareTo(b.due ?: "")
+        OrderBy.DUE -> compareValues(
+            a.due?.let(TodoRules::date),
+            b.due?.let(TodoRules::date)
+        )
         OrderBy.UPDATED -> b.updatedAt.compareTo(a.updatedAt)
         OrderBy.CREATED -> b.at.compareTo(a.at)
         OrderBy.TITLE -> java.text.Collator.getInstance(java.util.Locale.ROOT).apply { strength = java.text.Collator.PRIMARY }.compare(a.text, b.text)
